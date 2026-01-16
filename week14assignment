@@ -1,0 +1,32 @@
+def create_patient_index(daily_schedule):
+    patient_i={}
+    for patient in daily_schedule:
+        ssn=patient["ssn"]
+        name=patient['patient_name']
+        patient_i[ssn]=name
+    return patient_i
+def audit_check_ins(patient_index, arrived_ssns):
+    patient_index_set=set(patient_index)
+    arrived_ssns_set=set(arrived_ssns)
+    missed_appointments=patient_index_set-arrived_ssns_set
+    walk_in_patients=arrived_ssns_set-patient_index_set
+    return missed_appointments,walk_in_patients
+def list_no_shows(patient_index, missed_set):
+    report = [patient_index[snn].upper() for snn in missed_set ]
+    report.sort(key=lambda x:x)
+    return report
+schedule = [
+    {'ssn': 11122, 'patient_name': "John Doe"},
+    {'ssn': 33344, 'patient_name': "Jane Smith"},
+    {'ssn': 55566, 'patient_name': "Emily Blunt"}
+]
+
+arrived = [11122, 55566, 77788]
+patient_index = create_patient_index(schedule)
+missed, walk_ins = audit_check_ins(patient_index, arrived)
+report = list_no_shows(patient_index, missed)
+
+
+print("Missed Appointments:", missed)
+print("Walk-ins:", walk_ins)
+print("Report:NO-SHOW:", report)
